@@ -5,8 +5,8 @@ This repository is a vendor-neutral prompt library, not an application, runtime,
 ## Authoritative Governance
 
 All agents working in this repository must read and adhere to:
-- [AGENTS.md](file:///Users/ericjanusson/Programming/common-prompts/AGENTS.md) — Authoritative governance rules and non-negotiables for library maintenance.
-- [README.md](file:///Users/ericjanusson/Programming/common-prompts/README.md) — Central catalogue and operating principles.
+- [AGENTS.md](AGENTS.md) — Authoritative governance rules and non-negotiables for library maintenance.
+- [README.md](README.md) — Central catalogue and operating principles.
 
 `AGENTS.md` is the primary source of truth. When instructions or documentation appear in tension, follow `AGENTS.md` and report discrepancies rather than silently resolving them.
 
@@ -18,7 +18,7 @@ All agents working in this repository must read and adhere to:
   - Required `## Prompt` section containing a fenced ```` ```text ```` copyable code block.
   - Optional variants (e.g. `## Quick Prompt`, `## Full Prompt`) with their own ```` ```text ```` code blocks.
   - Prompts must use plain, portable language suitable for any LLM (ChatGPT, Claude, Codex, OpenCode, Hermes, etc.) without assuming tool or filesystem access.
-- **Catalogue synchronization**: Whenever adding, renaming, or removing a prompt, update the corresponding category table in [README.md](file:///Users/ericjanusson/Programming/common-prompts/README.md).
+- **Catalogue synchronization**: Whenever adding, renaming, or removing a prompt, update the corresponding category table in [README.md](README.md).
 
 ## Build, Test, & Validation
 
