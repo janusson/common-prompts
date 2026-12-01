@@ -14,7 +14,14 @@ PROMPTS = sorted((ROOT / "prompts").glob("*/*.md"))
 MARKDOWN = sorted(ROOT.glob("*.md")) + PROMPTS
 
 LINK = re.compile(r"\]\(([^)\s]+)\)")
-PLACEHOLDER = re.compile(r"\[[A-Z][A-Z0-9 _/.,:-]*\]")
+# Placeholder detectors. Slots are bracket tokens ([CODE]) or CAPS variables
+# (YOUR_TOPIC); the bracket patterns are deliberately narrow so that [[wikilinks]],
+# checklists, comma-separated lists such as [a, b], and link labels stay legal.
+PLACEHOLDER = re.compile(r"\[[A-Z][A-Z0-9 _/.,:-]*\](?!\()")
+CAPS_VARIABLE = re.compile(r"\b[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+\b")
+LOWERCASE_SLOT = re.compile(r"(?<!\[)\[[a-z][a-z0-9 _-]{1,30}\](?!\]|\()")
+FILL_IN = re.compile(r"\b(?:insert your|replace this with|fill in your|your (?:topic|name|prompt) (?:here|goes|below))\b")
+MACHINE_PATH = re.compile(r"file://|(?<![\w.])/(?:Users|home)/")
 TABLE_PROMPT_ROW = re.compile(r"^\| \[[^\]]+\]\((prompts/[^)]+)\)")
 CATEGORY_BULLET = re.compile(r"^- \[([^\]]+)\]\(#([^)]+)\) \((\d+) prompts?\)")
 
@@ -114,11 +121,12 @@ class CatalogueTest(unittest.TestCase):
 
     def test_prompts_contain_no_placeholders(self):
         # Prompts must paste-and-run: context goes in the conversation, never in
-        # bracket slots such as [CODE] or [TOPIC].
+        # bracket slots or CAPS variables.
         for path in PROMPTS:
             text = "\n".join(read(path))
             with self.subTest(prompt=path.name):
-                self.assertEqual(PLACEHOLDER.findall(text), [])
+                for pattern in (PLACEHOLDER, CAPS_VARIABLE, LOWERCASE_SLOT, FILL_IN):
+                    self.assertEqual(pattern.findall(text), [], pattern.pattern)
 
     def test_relative_markdown_links_resolve(self):
         for path in MARKDOWN:
@@ -134,9 +142,9 @@ class CatalogueTest(unittest.TestCase):
 
         for path in MARKDOWN:
             for target in local_links(path):
-                if "#" not in target or target.startswith("#") is False and not target.split("#")[0].endswith(".md"):
+                file_part, _, anchor = target.partition("#")
+                if not anchor or (file_part and not file_part.endswith(".md")):
                     continue
-                file_part, anchor = target.split("#", 1)
                 dest = path if file_part == "" else path.parent / file_part
                 with self.subTest(source=path.name, target=target):
                     self.assertTrue(dest.exists())
@@ -146,8 +154,7 @@ class CatalogueTest(unittest.TestCase):
         for path in MARKDOWN:
             text = "\n".join(read(path))
             with self.subTest(source=path.name):
-                self.assertNotIn("file://", text)
-                self.assertNotRegex(text, r"(?<![\w.])/(Users|home)/")
+                self.assertNotRegex(text, MACHINE_PATH)
 
 
 if __name__ == "__main__":

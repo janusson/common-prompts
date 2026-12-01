@@ -1,6 +1,18 @@
 # Improve Repo
 
-Find and deliver one high-impact, verified improvement to this repository. Use **Quick** for inexpensive, free-tier, and context-constrained coding agents; use **Full** when an autonomous agent has broader context, tools, and execution budget.
+Find and deliver one high-impact, verified improvement to this repository. Use **Daily** for one bounded task in a single session, **Quick** for inexpensive, free-tier, and context-constrained coding agents, and **Full** when an autonomous agent has broader context, tools, and execution budget.
+
+## Prompt — Daily
+
+```text
+Find one high-value improvement in this repository and deliver it, or explain why none is safe today.
+
+Read the repository guidance, check `git status` and the last few commits or open pull requests so you do not duplicate work, then pick the single most valuable problem you can verify objectively. A reproducible defect, a real test gap, and documentation that contradicts the code are all good candidates.
+
+Work on an isolated branch, keep the change to a few files, follow existing conventions, and run the targeted tests. Do not overwrite uncommitted work, add dependencies, touch CI or workflows, merge, or release.
+
+Report what changed, the exact commands you ran with their results, and anything still unverified. If no safe change is supported by the evidence, say NO SAFE CHANGE and stop.
+```
 
 ## Prompt — Quick
 

@@ -15,6 +15,8 @@ No dependencies, SDK, prompt compiler, or account setup required. Open a file, c
 3. **Paste into your agent**: Every prompt is a complete, self-contained instruction — there is nothing to fill in first. Where a prompt takes input, paste the code, text, or brief directly below it in the message. Prompts do not grant filesystem or tool permissions on their own.
 4. **Verify the results**: Distinguish verified test runs and actual evidence from proposals and hypotheses.
 
+[Worked examples](EXAMPLES.md) show the pattern end to end: a copied prompt, the material pasted below it, and the shape of the answer.
+
 > **Tip for cost-sensitive models**: Use the **Quick** variant of prompts like [Improve Repo](prompts/development/improve-repo.md) or read-only auditing tasks like [Issue Reconciler](prompts/development/issue-reconciler.md). Keep runs bounded to a single task rather than scanning entire repositories.
 
 ---
@@ -32,30 +34,30 @@ No dependencies, SDK, prompt compiler, or account setup required. Open a file, c
 
 | Prompt | Purpose | Mode |
 | --- | --- | --- |
-| [Improve Repo](prompts/development/improve-repo.md) | Find and deliver one high-value verified improvement; Quick + Full variants | Implement |
+| [Improve Repo](prompts/development/improve-repo.md) | Find and deliver one high-value verified improvement; Daily + Quick + Full variants | Implement |
 | [Bug Hunter](prompts/development/bug-hunter.md) | Reproduce and correct a bounded defect | Implement |
 | [Feature Scaffolding](prompts/development/feature-scaffolding.md) | Convention-aware feature implementation; Quick + Full variants | Implement |
 | [Safe Refactor](prompts/development/safe-refactor.md) | Behavior-preserving cleanup with verification plan; Quick + Full variants | Implement |
-| [Refactor Scout](prompts/development/refactor-scout.md) | Make one small behavior-preserving structural improvement | Implement |
 | [Module Stub](prompts/development/module-stub.md) | Minimal production-ready module skeleton safe to evolve | Implement |
+| [SQL From A Question](prompts/development/sql-from-question.md) | Turn a question and a schema into a query plus a validation check | Implement |
 | [API Interface Design](prompts/development/api-interface-design.md) | Settle public contracts, types, and trade-offs before implementation | Design |
+| [Name Things](prompts/development/naming.md) | Propose and justify names for a function, table, or config key | Design |
+| [Explain This Code](prompts/development/explain-code.md) | Orient in unfamiliar code before changing it | Review |
+| [Code Review](prompts/development/code-review.md) | Severity-tagged review of a diff or an active branch; Quick + Full variants | Review |
+| [Pre-Push Self-Review](prompts/development/self-review.md) | Review your own diff before pushing or requesting review | Review |
+| [Commit Message](prompts/development/commit-message.md) | Turn a diff into a message a reviewer can follow | Write |
+| [PR Description](prompts/development/pr-description.md) | Draft a reviewer-facing summary of a branch | Write |
+| [Documentation](prompts/development/documentation-generation.md) | Generate docs for pasted code, or reconcile repo docs with behavior; Quick + Full variants | Docs |
 | [Error Diagnosis](prompts/development/error-diagnosis.md) | Structured triage separating hypothesis from verified fix; Quick + Full variants | Debug |
 | [Error Message Auditor](prompts/development/error-message-auditor.md) | Improve diagnostic accuracy and actionability without changing behavior | Audit |
 | [Failure-Path Auditor](prompts/development/failure-path-auditor.md) | Catch silent failures, unhandled errors, and misleading fallbacks | Implement |
-| [Code Review](prompts/development/code-review.md) | Severity-tagged review of code or a diff (blocker / major / minor / nit) | Review |
-| [PR Reviewer](prompts/development/pr-review.md) | Independent, read-only review of a pull request or active branch | Review |
 | [Security Auditor](prompts/development/security-auditor.md) | Review one bounded area for security weaknesses and threat vectors | Audit |
 | [Concurrency Auditor](prompts/development/concurrency-auditor.md) | Find races, deadlocks, and unsafe shared state in services and caches | Audit |
 | [Dead Code Auditor](prompts/development/dead-code-auditor.md) | Identify genuinely unused code before cleanup to avoid deleting live code | Audit |
 | [Invariant Auditor](prompts/development/invariant-auditor.md) | Verify math, accounting, scientific, or temporal invariants | Audit |
-| [Performance Scout](prompts/development/performance-scout.md) | Benchmark and fix one genuine bottleneck with evidence | Implement |
-| [Performance Optimization](prompts/development/performance-optimization.md) | Evidence-based optimization with before-and-after benchmarks | Implement |
-| [Performance Trace](prompts/development/performance-trace.md) | Targeted performance analysis instead of speculative guessing | Audit |
-| [Test Gap](prompts/development/test-gap.md) | Add the most useful missing deterministic test without production changes | Implement |
-| [Test Suite](prompts/development/test-suite.md) | Behavior-focused, maintainable test generation | Implement |
+| [Performance Scout](prompts/development/performance-scout.md) | Diagnose a bottleneck, or measure and fix one; Quick + Full variants | Implement |
+| [Test Suite](prompts/development/test-suite.md) | Write tests for pasted code, or fill the most consequential gap; Quick + Full variants | Implement |
 | [Regression Test](prompts/development/regression-test.md) | Lock in a bug with a failing test that proves the fix | Implement |
-| [Documentation Generation](prompts/development/documentation-generation.md) | Accurate documentation distinguishing stated from inferred behavior | Docs |
-| [Docs Drift](prompts/development/docs-drift.md) | Reconcile documentation with actual codebase behavior | Implement |
 | [Issue Reconciler](prompts/development/issue-reconciler.md) | Detect stale, duplicate, resolved, or actively owned issues | Audit |
 | [Release Notes](prompts/development/release-notes.md) | Draft a changelog from actual git commits and pull requests | Archive |
 
@@ -93,9 +95,9 @@ No dependencies, SDK, prompt compiler, or account setup required. Open a file, c
 
 | Prompt | Purpose | Mode |
 | --- | --- | --- |
-| [Draft From Brief](prompts/writing/draft-from-brief.md) | Produce a constrained first draft shaped by explicit rules | Implement |
+| [Draft From Brief](prompts/writing/draft-from-brief.md) | Produce a constrained first draft shaped by explicit rules | Write |
 | [Editorial Pass](prompts/writing/editorial-pass.md) | Improve writing with a structured changelog without full rewrites | Review |
-| [Tone Shift](prompts/writing/tone-shift.md) | Adapt voice across audiences without altering substantive facts | Implement |
+| [Tone Shift](prompts/writing/tone-shift.md) | Adapt voice across audiences without altering substantive facts | Write |
 
 ---
 
@@ -111,6 +113,7 @@ Each prompt operates under a defined behavioral mode that sets clear boundaries 
 
 ### Implementation Modes
 - **Implement / Docs**: Make bounded code, test, or documentation edits only when the agent has verified file/terminal access and a safe working tree. The agent must run tests or report blockers honestly if verification tools are unavailable.
+- **Write**: Generate text from material you paste — a commit message, PR description, first draft, or rewritten passage — without editing files.
 
 > **Important**: Financial, medical, security, privacy, and other high-impact decisions require human review. These prompts provide structured processes, not a substitute for domain expertise or independent verification.
 
@@ -118,13 +121,13 @@ Each prompt operates under a defined behavioral mode that sets clear boundaries 
 
 ## Operating principles
 
+[AGENTS.md](AGENTS.md) holds the authoritative rules for agents that maintain this library. What every prompt here assumes:
+
 - **Evidence before edits.** Inspect current code and ongoing work; reproduce consequential defects before altering behavior.
-- **One meaningful outcome per run.** Small, complete, verifiable changes beat sprawling, unfocused edits.
-- **No manufactured work.** `NO SAFE CHANGE` or `INSUFFICIENT EVIDENCE` is a valid, high-integrity result.
-- **Honest verification.** Distinguish executed test runs from unrun commands, assumptions, and theoretical proposals. Never invent test passes.
-- **Safe autonomy.** Work on an isolated branch or worktree when possible. Leave merges, releases, and irreversible operations for human approval.
-- **Preserve context.** Report modified files, issue/PR references, test commands, and blockers so another agent or human can seamlessly continue.
-- **Vendor-neutral by default.** Avoid hardcoding proprietary vendor tokens, model names, or organization-specific infrastructure in generic prompts.
+- **One meaningful outcome per run.** Small, complete changes beat sprawling refactors, and `NO SAFE CHANGE` or `INSUFFICIENT EVIDENCE` is a valid result.
+- **Honest verification.** A claimed test pass is proof of nothing unless the agent ran it. Expect explicit statements about what was executed, what was assumed, and what is only proposed.
+
+The remaining maintenance rules — isolated branches, safe autonomy, preserved context, vendor neutrality — apply to agents working on this repository and are specified in [AGENTS.md](AGENTS.md).
 
 ---
 

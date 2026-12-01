@@ -1,6 +1,6 @@
 # Draft From Brief
 
-Implement (text generation). Use to produce a usable first draft shaped by explicit constraints. Describe the brief below the prompt.
+Write (text generation). Use to produce a usable first draft shaped by explicit constraints. Describe the brief below the prompt.
 
 ## Prompt
 

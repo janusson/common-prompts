@@ -1,6 +1,6 @@
 # Tone Shift
 
-Implement (text generation). Use to adapt messaging across audiences without losing substance. Paste the source text below the prompt and name the target tone or audience.
+Write (text generation). Use to adapt messaging across audiences without losing substance. Paste the source text below the prompt and name the target tone or audience.
 
 ## Prompt
 
