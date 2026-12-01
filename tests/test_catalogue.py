@@ -22,6 +22,10 @@ CAPS_VARIABLE = re.compile(r"\b[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+\b")
 LOWERCASE_SLOT = re.compile(r"(?<!\[)\[[a-z][a-z0-9 _-]{1,30}\](?!\]|\()")
 FILL_IN = re.compile(r"\b(?:insert your|replace this with|fill in your|your (?:topic|name|prompt) (?:here|goes|below))\b")
 MACHINE_PATH = re.compile(r"file://|(?<![\w.])/(?:Users|home)/")
+MODES = {"Audit", "Review", "Plan", "Ideate", "Archive", "Handoff", "Knowledge", "Design", "Debug", "Implement", "Docs", "Write"}
+INPUT_TOKENS = {"Paste", "Repo", "Chat"}
+# Catalogue modes that change files (or produce text) versus those that only read.
+MODE_PREFIX = {"Implement": "Implement", "Docs": "Implement", "Debug": "Implement", "Write": "Write"}
 TABLE_PROMPT_ROW = re.compile(r"^\| \[[^\]]+\]\((prompts/[^)]+)\)")
 CATEGORY_BULLET = re.compile(r"^- \[([^\]]+)\]\(#([^)]+)\) \((\d+) prompts?\)")
 
@@ -39,6 +43,30 @@ def local_links(path):
     for target in LINK.findall("\n".join(read(path))):
         if not target.startswith(("http://", "https://", "mailto:")):
             yield target
+
+
+def catalogue_rows():
+    """Yield (path, mode, input) for every catalogue table row in the README."""
+    cells = re.compile(r"^\| \[[^\]]+\]\((prompts/[^)]+)\) \| [^|]+ \| ([^|]+) \| ([^|]+) \|$")
+    for line in read(README):
+        match = cells.match(line)
+        if match:
+            yield match.group(1), match.group(2).strip(), match.group(3).strip()
+
+
+def prompt_fences(path):
+    """Yield the body of each ```text fence in a prompt file."""
+    opener, body = None, None
+    for line in read(path):
+        fence = re.match(r"^(`{3,})text$", line)
+        if opener is None:
+            if fence:
+                opener, body = fence.group(1), []
+        elif line == opener:
+            yield "\n".join(body)
+            opener, body = None, None
+        else:
+            body.append(line)
 
 
 def catalogue_sections():
@@ -127,6 +155,43 @@ class CatalogueTest(unittest.TestCase):
             with self.subTest(prompt=path.name):
                 for pattern in (PLACEHOLDER, CAPS_VARIABLE, LOWERCASE_SLOT, FILL_IN):
                     self.assertEqual(pattern.findall(text), [], pattern.pattern)
+
+    def test_catalogue_rows_declare_a_known_mode_and_input(self):
+        rows = list(catalogue_rows())
+        self.assertEqual(len(rows), len(PROMPTS))
+        for path, mode, needed in rows:
+            with self.subTest(prompt=path):
+                self.assertIn(mode, MODES)
+                for token in needed.split(" or "):
+                    self.assertIn(token.strip(), INPUT_TOKENS)
+
+    def test_prompt_files_state_their_catalogue_mode(self):
+        modes = {path: mode for path, mode, _ in catalogue_rows()}
+        for path in PROMPTS:
+            intro = read(path)[2]
+            prefix = MODE_PREFIX.get(modes[path.relative_to(ROOT).as_posix()], "Read-only")
+            with self.subTest(prompt=path.name):
+                self.assertTrue(intro.startswith(prefix), f"intro should open with {prefix!r}: {intro!r}")
+
+    def test_each_prompt_ends_with_one_adaptation_note(self):
+        # Variables are gone, so the catch-all line is where a reader learns what
+        # to add to the conversation.
+        for path in PROMPTS:
+            with self.subTest(prompt=path.name):
+                self.assertEqual(sum(l.startswith("Notes:") for l in read(path)), 1)
+
+    def test_input_convention_is_stated_consistently(self):
+        # One phrasing, and a prompt that asks for pasted material must point at
+        # the spot below itself rather than inventing a second convention.
+        for path in PROMPTS:
+            intro = read(path)[2]
+            with self.subTest(prompt=path.name):
+                self.assertNotIn("below the prompt", "\n".join(read(path)))
+                if re.search(r"\b(Paste|Describe)\b", intro):
+                    self.assertTrue(
+                        any("below this prompt" in body for body in prompt_fences(path)),
+                        "a prompt that asks for input must point below itself",
+                    )
 
     def test_relative_markdown_links_resolve(self):
         for path in MARKDOWN:

@@ -1,6 +1,6 @@
 # Draft From Brief
 
-Write (text generation). Use to produce a usable first draft shaped by explicit constraints. Describe the brief below the prompt.
+Write (text generation). Use to produce a usable first draft shaped by explicit constraints. Describe the brief below this prompt.
 
 ## Prompt
 
@@ -15,4 +15,4 @@ Constraints:
 Then list any assumption you had to make because the brief did not specify it.
 ```
 
-Notes: Goal — a constrained first draft, not a generic essay. Add a style sample to imitate, a forbidden-words list, or a required section order.
+Notes: Add a style sample to imitate, a forbidden-words list, or a required section order.

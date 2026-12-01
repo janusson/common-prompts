@@ -11,3 +11,5 @@ Identify shared state, synchronization primitives, async boundaries, and reentra
 
 Do not modify production code. Report confirmed or highly likely issues with file/line references, triggering interleaving, impact, and the smallest safe remediation. Distinguish verified findings from hypotheses. If behavior appears safe, state the reasoning.
 ```
+
+Notes: Name the service, cache, or queue to audit; the prompt covers one bounded area per run.

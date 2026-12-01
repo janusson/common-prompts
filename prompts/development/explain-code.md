@@ -1,6 +1,6 @@
 # Explain This Code
 
-Read-only. Use to get oriented in unfamiliar code before changing it. Paste the code below the prompt.
+Read-only. Use to get oriented in unfamiliar code before changing it. Paste the code below this prompt.
 
 ## Prompt
 
@@ -17,3 +17,5 @@ Cover:
 
 Quote the line numbers you rely on. Mark anything you inferred as inferred, and list the questions I would need to answer to be sure.
 ```
+
+Notes: Say what you intend to change, if you already know, and the explanation will foreground the parts that matter for that change.

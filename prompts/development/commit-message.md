@@ -1,6 +1,6 @@
 # Commit Message
 
-Read-only (text generation). Use to turn a diff into a message a reviewer can follow. Paste the diff below the prompt, or ask the agent to read the staged changes.
+Write (text generation). Use to turn a diff into a message a reviewer can follow. Paste the diff below this prompt, or ask the agent to read the staged changes.
 
 ## Prompt
 
@@ -13,3 +13,5 @@ Use only what the change shows. Do not claim tests were run, cite issue numbers 
 
 Return the message in a single fenced block, plus one alternative subject line if the first is weak.
 ```
+
+Notes: Paste the diff when the agent cannot read staged changes, and name any repository convention the subject must follow.

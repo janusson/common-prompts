@@ -1,6 +1,6 @@
 # PR Description
 
-Read-only (text generation). Use to draft a reviewer-facing summary of a branch. Paste the diff, or let the agent inspect the branch and its commits.
+Write (text generation). Use to draft a reviewer-facing summary of a branch. Paste the diff, or let the agent inspect the branch and its commits.
 
 ## Prompt
 
@@ -15,3 +15,5 @@ Include:
 
 Distinguish what you verified from what you assumed. Do not invent test runs, links, or issue references. Keep it short enough to read in a minute, and output Markdown only.
 ```
+
+Notes: Paste the diff when the agent cannot inspect the branch, and state any checklist the repository requires.

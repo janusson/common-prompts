@@ -1,6 +1,6 @@
 # Test Suite
 
-Behavior-focused, maintainable tests. Paste the code under test below the prompt for **Quick**; use **Full** to find and fill a gap in this repository.
+Implement. Behavior-focused, maintainable tests. Paste code below this prompt for **Quick**; use **Full** to find and fill a gap in this repository.
 
 ## Prompt — Quick
 
@@ -21,3 +21,5 @@ Add a deterministic test using synthetic fixtures and no network or private data
 
 Run the new test and the surrounding suite. Report why the gap matters, the test file and names, the failure it detects, actual verification results, and limitations. No automatic merge or release.
 ```
+
+Notes: Add a coverage target, a no-mocks rule, or a property-based request to the conversation; the test framework comes from the repository.

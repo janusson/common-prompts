@@ -1,6 +1,6 @@
 # Pre-Push Self-Review
 
-Read-only. Use on your own diff before you push or request review. Paste the diff below the prompt.
+Read-only. Use on your own diff before you push or request review. Paste the diff below this prompt.
 
 ## Prompt
 
@@ -16,3 +16,5 @@ Look for:
 
 Finish with a one-line verdict — ready to push, fix these first, or needs discussion — and name the single change you would most want to see before approval. If the diff is clean, say so plainly instead of inventing findings.
 ```
+
+Notes: Works best on a diff you believe is finished; paste the stated intent of the change alongside it.

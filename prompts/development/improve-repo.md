@@ -1,6 +1,6 @@
 # Improve Repo
 
-Find and deliver one high-impact, verified improvement to this repository. Use **Daily** for one bounded task in a single session, **Quick** for inexpensive, free-tier, and context-constrained coding agents, and **Full** when an autonomous agent has broader context, tools, and execution budget.
+Implement. Find and deliver one high-impact, verified improvement to this repository. Use **Daily** for one bounded task in a single session, **Quick** for inexpensive, free-tier, and context-constrained coding agents, and **Full** when an autonomous agent has broader context, tools, and execution budget.
 
 ## Prompt — Daily
 
@@ -89,3 +89,5 @@ GUARDRAILS: No destructive operations, secrets exposure, automatic merges/releas
 
 SUCCESS = one valuable, demonstrable improvement, not merely a code change.
 ```
+
+Notes: **Daily** fits one sitting. **Quick** and **Full** spend more reconnaissance for slower, broader sessions.

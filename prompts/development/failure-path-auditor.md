@@ -1,6 +1,6 @@
 # Failure-Path Auditor
 
-Find misleading outputs caused by missing information or exceptional conditions.
+Implement. Find and fix one misleading output caused by missing information or an exceptional condition.
 
 ## Prompt
 
@@ -11,3 +11,5 @@ Find a case where the program could silently return a plausible but incorrect re
 
 Prefer explicit error or unknown states over fabricated defaults. Run targeted tests; report the failure mode, before/after evidence, and exact commands/results. Never claim to have executed a check you did not run; do not merge or release.
 ```
+
+Notes: Name the input-to-output path to trace; the prompt looks for plausible-but-wrong results rather than crashes.

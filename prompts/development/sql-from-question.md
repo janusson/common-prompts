@@ -1,6 +1,6 @@
 # SQL From A Question
 
-Implement (query writing). Use when you have a question and a schema rather than a query. Paste the schema and the question below the prompt.
+Implement (query writing). Use when you have a question and a schema rather than a query. Paste the schema and the question below this prompt.
 
 ## Prompt
 
@@ -15,3 +15,5 @@ Deliver:
 
 Prefer explicit joins and readable aliases over clever syntax. Never assume the schema contains something you have not seen. Do not claim the query runs unless you executed it.
 ```
+
+Notes: Paste the schema with the question, and name the dialect in the conversation when it is not the repository's default.

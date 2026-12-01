@@ -1,6 +1,6 @@
 # Regression Test
 
-Implement. Use to lock in a bug with a test that proves the fix. Describe the bug and paste the relevant code below the prompt.
+Implement. Use to lock in a bug with a test that proves the fix. Describe the bug and paste the relevant code below this prompt.
 
 ## Prompt
 
@@ -12,4 +12,4 @@ Start with a test that fails on the current behavior, then explain the change th
 Constraints: assert observable behavior, and avoid coupling the test to internals that a legitimate fix might change. Say whether the test passes or fails only if you ran it.
 ```
 
-Notes: Goal — a regression test that proves the fix. Add environment, setup, or flakiness notes where they matter.
+Notes: Add environment, setup, or flakiness notes where they matter.

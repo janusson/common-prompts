@@ -1,6 +1,6 @@
 # Documentation
 
-Accurate docs that separate stated from inferred behavior. Paste code below the prompt for **Quick**; use **Full** to reconcile this repository's docs with what the code actually does.
+Implement. Accurate docs that separate stated from inferred behavior. Paste code below this prompt for **Quick**; use **Full** to reconcile this repository's docs with what the code actually does.
 
 ## Prompt — Quick
 
@@ -21,3 +21,5 @@ Identify the single most misleading or outdated claim. Verify the actual behavio
 
 Run the applicable examples, lint, or build checks, or state clearly what could not be run. Report the original claim, the verified behavior, the changed file, and the evidence. No automatic merge or release.
 ```
+
+Notes: Add a word limit or a required section such as migration notes to the conversation when you need it.

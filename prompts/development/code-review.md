@@ -1,6 +1,6 @@
 # Code Review
 
-Severity-tagged review of a diff. Paste the diff below the prompt for **Quick**; use **Full** to review a real pull request or branch with repository access.
+Read-only. Severity-tagged review of a diff or a branch. Paste the diff below this prompt for **Quick**; use **Full** to review an actual pull request with repository access.
 
 ## Prompt — Quick
 
@@ -21,3 +21,5 @@ Prioritize correctness regressions, broken invariants, backward incompatibility,
 
 Report only actionable findings, each with severity, changed file and line, the scenario that fails, and the smallest correction. Include which tests you inspected or ran and what remains assumed. If no material findings are supported, say so. Do not edit, approve, merge, or comment unless explicitly authorized.
 ```
+
+Notes: State project-specific rules such as a required error type in the conversation; the review otherwise judges correctness, security, and maintainability.

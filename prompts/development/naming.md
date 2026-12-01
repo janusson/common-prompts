@@ -1,6 +1,6 @@
 # Name Things
 
-Read-only (design). Use when a name is doing real work: a function, table, config key, or error code. Describe the thing and its role below the prompt.
+Read-only (design). Use when a name is doing real work: a function, table, config key, or error code. Describe the thing and its role below this prompt.
 
 ## Prompt
 
@@ -13,3 +13,5 @@ Then recommend one and name the trade-off you accepted. Check your recommendatio
 
 Do not optimize for sounding clever. Prefer names a tired reader understands at 2 a.m.
 ```
+
+Notes: Add neighbouring names or domain vocabulary when consistency matters more than novelty.

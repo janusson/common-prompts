@@ -11,3 +11,5 @@ Define the invariant precisely, including units, assumptions, domains, and bound
 
 Do not confuse tests that mirror implementation assumptions with independent proof. Do not modify production code. Report confirmed violations and uncertainty with file/line references, exact reproduction steps, a minimal test proposal, and the smallest safe follow-up. If the invariant holds for tested cases, say that instead of inventing a bug.
 ```
+
+Notes: Name the invariant or the module that owns it, and give units and domains in the conversation; the audit checks them independently of the tests.

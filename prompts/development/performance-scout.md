@@ -1,6 +1,6 @@
 # Performance Scout
 
-Only optimize measurable bottlenecks, not style preferences. Paste the code below the prompt for an analysis; use **Full** when you can measure a real workload.
+Implement. Optimize only measurable bottlenecks. Paste code below this prompt for an analysis; use **Full** to measure and fix one in this repository.
 
 ## Prompt — Quick
 
@@ -21,3 +21,5 @@ Read existing benchmarks and recent optimization pull requests first. Establish 
 
 Do not trade numerical accuracy, temporal integrity, or maintainability for speculative speed. Report measurements with their variability, the benchmark commands you ran, a diff summary, and the limits of what they show. If the evidence does not establish an improvement, do not ship the change. No automatic merge or release.
 ```
+
+Notes: Name the metric and budget — latency p99, memory, CPU — in the conversation; the analysis is only as specific as its target.

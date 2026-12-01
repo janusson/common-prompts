@@ -1,6 +1,6 @@
 # Safe Refactor
 
-Behavior-preserving cleanup with an explicit verification plan. Paste the code below the prompt for **Quick**; use **Full** to make one improvement inside the repository.
+Implement. Behavior-preserving cleanup with an explicit verification plan. Paste code below this prompt for **Quick**; use **Full** to make one improvement in this repository.
 
 ## Prompt — Quick
 
@@ -19,3 +19,5 @@ Read repository guidance and existing tests first. Prefer a refactor that existi
 
 Do not alter behavior, public APIs, dependencies, or configuration. Run targeted tests and the project's own checks. Report the motivation, the before-and-after structure, changed files, actual verification results, and residual risk. If no safe refactor is justified, report NO SAFE CHANGE.
 ```
+
+Notes: For **Full**, name the module if you already know which one needs the cleanup.

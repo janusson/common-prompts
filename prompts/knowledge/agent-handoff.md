@@ -1,6 +1,6 @@
 # Agent Handoff
 
-Use when switching models, tools, sessions, or providers.
+Read-only. Use when switching models, tools, sessions, or providers.
 
 ## Prompt
 
@@ -16,3 +16,5 @@ Create a concise, self-contained handoff for another AI agent continuing this ta
 
 Separate observed facts from user-reported statements, assumptions, and proposed work. Do not infer unseen work or invent test runs, files, timestamps, or tool access. Prefer 200–400 words and write plain portable Markdown.
 ```
+
+Notes: Ask for a shorter note when the next agent has a tight context budget; the prompt targets 200–400 words.

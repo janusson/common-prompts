@@ -1,6 +1,6 @@
 # Editorial Pass
 
-Read-only. Use to improve writing without rewriting from scratch. Paste the text below the prompt.
+Read-only. Use to improve writing without rewriting from scratch. Paste the text below this prompt.
 
 ## Prompt
 
@@ -17,4 +17,4 @@ Return three things:
 If the text is already good, say so and change nothing.
 ```
 
-Notes: Goal — improve writing while keeping intent and enabling review. Add a maximum length reduction, a reading-level target, or a list of phrases to keep verbatim.
+Notes: Add a maximum length reduction, a reading-level target, or a list of phrases to keep verbatim.
