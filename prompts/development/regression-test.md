@@ -1,19 +1,15 @@
 # Regression Test
 
-Implement. Use to lock in a bug with a test that proves the fix.
+Implement. Use to lock in a bug with a test that proves the fix. Describe the bug and paste the relevant code below the prompt.
 
 ## Prompt
 
 ```text
-A bug occurred: [DESCRIPTION / REPRO STEPS].
-The fix is: [DESCRIBE FIX OR "not yet known"].
+Write the regression test for the bug described below this prompt.
 
-Write a failing test that captures the bug (red), then explain what change would make it pass (green). If the fix is unknown, write the test plus 2-3 candidate fixes.
+Start with a test that fails on the current behavior, then explain the change that would make it pass. If the fix is not yet known, give the test plus two or three candidate fixes and the evidence that would choose between them.
 
-Code involved:
-[CODE]
-
-Constraints: test observable behavior; avoid over-coupling to internals. Do not claim the test fails/passes unless you ran it.
+Constraints: assert observable behavior, and avoid coupling the test to internals that a legitimate fix might change. Say whether the test passes or fails only if you ran it.
 ```
 
-Notes: Goal — a regression test that proves the fix. Customize — add environment/setup notes; add flakiness considerations.
+Notes: Goal — a regression test that proves the fix. Add environment, setup, or flakiness notes where they matter.

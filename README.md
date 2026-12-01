@@ -12,7 +12,7 @@ No dependencies, SDK, prompt compiler, or account setup required. Open a file, c
 
 1. **Find a task**: Browse the [Prompt catalogue](#prompt-catalogue) below by category.
 2. **Copy the prompt**: Open the prompt file and copy only the text inside the `Prompt` code fence (choose **Quick** or **Full** where available).
-3. **Paste into your agent**: Provide relevant files, diffs, or context. Prompts do not grant filesystem or tool permissions on their own.
+3. **Paste into your agent**: Every prompt is a complete, self-contained instruction — there is nothing to fill in first. Where a prompt takes input, paste the code, text, or brief directly below it in the message. Prompts do not grant filesystem or tool permissions on their own.
 4. **Verify the results**: Distinguish verified test runs and actual evidence from proposals and hypotheses.
 
 > **Tip for cost-sensitive models**: Use the **Quick** variant of prompts like [Improve Repo](prompts/development/improve-repo.md) or read-only auditing tasks like [Issue Reconciler](prompts/development/issue-reconciler.md). Keep runs bounded to a single task rather than scanning entire repositories.
@@ -132,9 +132,10 @@ Each prompt operates under a defined behavioral mode that sets clear boundaries 
 
 1. Keep each entry short, task-specific, and immediately copyable.
 2. Follow the standard template: title (`# Title`), usage note, `## Prompt` heading, and copyable prompt inside a fenced ```` ```text ```` block. Optional Quick/Full variants may use their own headings.
-3. Ensure instructions work across models and do not assume tool availability.
-4. Add the entry to the [Prompt catalogue](#prompt-catalogue) in this README.
-5. Review the full maintenance rules in [AGENTS.md](AGENTS.md).
+3. Write the prompt so it works as pasted: no placeholders or fill-in variables. Refer to context supplied in the conversation ("the code below this prompt", "this repository") and bake a sensible default into the text when a count, format, or tone matters.
+4. Ensure instructions work across models and do not assume tool availability.
+5. Add the entry to the [Prompt catalogue](#prompt-catalogue) in this README.
+6. Review the full maintenance rules in [AGENTS.md](AGENTS.md).
 
 ---
 

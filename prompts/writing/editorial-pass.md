@@ -1,22 +1,20 @@
 # Editorial Pass
 
-Read-only. Use to improve writing without rewriting from scratch.
+Read-only. Use to improve writing without rewriting from scratch. Paste the text below the prompt.
 
 ## Prompt
 
 ```text
-Edit the following text. Do not rewrite from scratch; make targeted improvements.
+Edit the text below this prompt. Make targeted improvements; do not rewrite from scratch.
 
-Goals (in priority order): [e.g., clarity, concision, tone consistency, correctness]
-Preserve: [things not to change, e.g., technical terms, voice, structure]
+Work on these priorities in order: clarity, concision, tone consistency, and correctness — or the different priorities I named in the conversation. Preserve meaning, technical terms, voice, and structure.
 
-Return:
+Return three things:
 1. The edited text
-2. A bulleted changelog of what you changed and why (grouped by goal)
-3. Any sentences you're unsure about, with a suggested alternative
+2. A changelog of what you changed and why, grouped by the priority each change serves
+3. Any sentence you are unsure about, with an alternative
 
-Text:
-[PASTE]
+If the text is already good, say so and change nothing.
 ```
 
-Notes: Goal — improve writing while keeping intent and enabling review. Customize — add a "max % reduction" constraint; add a reading-level target; request a "no change" verdict if already good.
+Notes: Goal — improve writing while keeping intent and enabling review. Add a maximum length reduction, a reading-level target, or a list of phrases to keep verbatim.

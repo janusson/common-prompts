@@ -1,23 +1,19 @@
 # Performance Optimization
 
-Implement. Use for evidence-based optimization, not premature tuning.
+Implement. Use for evidence-based optimization, not premature tuning. Paste the code and any profiling data below the prompt.
 
 ## Prompt
 
 ```text
-Optimize this code for [METRIC] under [CONSTRAINT, e.g., memory cap, latency budget].
+Optimize the code below this prompt for the metric and constraints I described with it; if I gave none, target latency first and memory second.
 
-Code:
-[CODE]
-Profile/benchmark data (if any): [DATA]
-
-Approach:
-1. Identify the dominant cost (with reasoning).
+Work in four steps:
+1. Identify the dominant cost and the reasoning behind it.
 2. Propose the smallest change with the largest expected gain.
-3. Show before/after complexity or resource estimate.
-4. Flag correctness risks and what to test.
+3. Show the before-and-after complexity or resource estimate.
+4. Flag correctness risks and the checks needed to catch them.
 
-Prefer algorithmic/structural wins over micro-optimization. Mark unverified estimates as [estimate]. Do not claim improvements unless measured.
+Prefer algorithmic and structural wins over micro-optimization. Label unmeasured estimates as estimates, and do not claim an improvement you did not measure.
 ```
 
-Notes: Goal — measured, justified optimization. Customize — add "no algorithmic change" or "readability must not regress."
+Notes: Goal — measured, justified optimization. Add a no-algorithmic-change or readability-must-not-regress rule when appropriate.

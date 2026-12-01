@@ -1,13 +1,13 @@
 # Feature Scaffolding
 
-Implement. Use to get a convention-aware, reviewable implementation rather than a dump. Use **Quick** for a single bounded change; **Full** when the agent has repo access and time.
+Implement. Use to get a convention-aware, reviewable implementation rather than a dump. Describe the feature below the prompt. Use **Quick** for a single bounded change; **Full** when the agent has repo access and time.
 
 ## Prompt — Quick
 
 ```text
-Implement [FEATURE] in this repository. Follow existing conventions. Keep changes minimal; don't refactor unrelated code. Add types where the language supports them. End with the commands to run/verify.
+Implement the feature described below this prompt in this repository, following existing conventions. Keep the change minimal; do not refactor unrelated code. Add types where the language supports them. Finish with the commands needed to run and verify the work.
 
-Before editing, state your understanding in 2-3 sentences and list files you'll touch. If a requirement is ambiguous, ask before coding.
+Before editing, restate your understanding in two or three sentences and list the files you will touch. Ask before coding if a requirement is genuinely ambiguous.
 
 Do not claim tests pass unless you ran them.
 ```
@@ -15,22 +15,22 @@ Do not claim tests pass unless you ran them.
 ## Prompt — Full
 
 ```text
-Implement [FEATURE] in [LANGUAGE/FRAMEWORK] (infer from repo if omitted).
+Implement the feature described below this prompt. Infer the language and framework from the repository.
 
 Before writing code:
-1. State your understanding of the requirement in 2-3 sentences.
-2. List the files you'll create/modify and why.
-3. Note any assumptions or ambiguities; ask if blocking.
+1. Restate your understanding of the requirement in two or three sentences.
+2. List the files you will create or modify, and why.
+3. Note your assumptions and any ambiguity, and ask if something is blocking.
 
-Then implement. Constraints:
-- Follow existing project conventions (naming, structure, error handling).
-- Keep changes minimal; don't refactor unrelated code.
-- Add types/interfaces where the language supports them.
+Then implement, subject to these constraints:
+- Follow existing conventions for naming, structure, and error handling.
+- Keep the change minimal; do not refactor unrelated code.
+- Add types or interfaces where the language supports them.
 - Include a brief usage example in comments or a README snippet.
 
-After: list how to run/verify it (commands) and any coverage gaps.
+Afterwards, list how to run and verify the change, plus any coverage gaps.
 
 Do not claim tests pass unless you ran them.
 ```
 
-Notes: Goal — convention-aware implementation with explicit verification. Customize — add a "no new dependencies" rule; add a target directory; link a style guide.
+Notes: Goal — convention-aware implementation with explicit verification. Add a no-new-dependencies rule, a target directory, or a style guide link when needed.

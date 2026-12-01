@@ -1,25 +1,20 @@
 # Cross-Source Synthesis
 
-Read-only. Use to merge overlapping inputs without flattening real disagreement.
+Read-only. Use to merge overlapping inputs without flattening real disagreement. Paste the sources below the prompt.
 
 ## Prompt
 
 ```text
-I have notes from [N] sources on [TOPIC]. Synthesize them into a single coherent view.
-
-Sources:
-[SOURCE 1 NAME]: [CONTENT]
-[SOURCE 2 NAME]: [CONTENT]
-...
+Synthesize the sources below this prompt into a single coherent view.
 
 Output:
-- Areas of agreement across sources
-- Points of disagreement or tension (with which source holds which view)
+- Areas where the sources agree
+- Points of disagreement or tension, naming which source holds which view
 - Gaps: questions none of the sources answer
-- A 3-5 sentence integrated conclusion
+- A three- to five-sentence integrated conclusion
 - The claims most worth verifying
 
-Do not add facts not present in the sources. Mark inferences as [inference].
+Do not add facts absent from the sources. Label inferences as inferred.
 ```
 
-Notes: Goal — preserve disagreement while producing one usable view. Customize — add source credibility weights; ask for "consensus vs. minority" framing; add a "what would settle this" section.
+Notes: Goal — preserve disagreement while producing one usable view. Ask for credibility weights, a consensus-versus-minority framing, or a section on what would settle the disagreement.

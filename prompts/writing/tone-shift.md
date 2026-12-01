@@ -1,17 +1,13 @@
 # Tone Shift
 
-Implement (text generation). Use to adapt messaging across audiences without losing substance.
+Implement (text generation). Use to adapt messaging across audiences without losing substance. Paste the source text below the prompt and name the target tone or audience.
 
 ## Prompt
 
 ```text
-Rewrite the following in a [TARGET TONE] tone while preserving all facts, names, numbers, and commitments.
+Rewrite the text below this prompt in the tone I described with it — professional, conversational, urgent, or whatever the audience calls for — while preserving every fact, name, number, and commitment.
 
-Original tone: [CURRENT TONE]
-Text:
-[PASTE]
-
-Then list any places where the tone shift risks changing meaning.
+Then list any place where the tone shift risks changing meaning.
 ```
 
-Notes: Goal — change voice, not content. Customize — provide before/after examples of the desired tone; add a "keep these phrases verbatim" list.
+Notes: Goal — change voice, not content. Paste before-and-after examples of the desired tone, or a list of phrases to keep verbatim.

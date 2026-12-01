@@ -1,25 +1,20 @@
 # Performance Trace
 
-Read-only. Use for targeted analysis instead of generic "optimize this."
+Read-only. Use for targeted analysis instead of a generic "optimize this". Paste the code and the observed symptoms below the prompt.
 
 ## Prompt
 
 ```text
-Analyze this code for [PERFORMANCE ISSUE / BUG CLASS]:
-
-[CODE]
-
-Symptoms: [WHAT'S OBSERVED]
-Load/conditions: [INPUT SIZE, CONCURRENCY, ETC.]
+Analyze the code below this prompt for the performance problem and symptoms I described with it, including the load or input conditions where they appear.
 
 Report:
-- Hot spots or suspicious constructs (with line references)
-- Complexity or resource implications
+- Hot spots or suspicious constructs, with line references
+- Complexity and resource implications
 - Likely trigger conditions
-- Suggested instrumentation to confirm (propose measurements, don't guess)
+- Instrumentation that would confirm the diagnosis — propose measurements rather than guessing
 - Candidate fixes, each with expected impact and risk
 
-Mark unverified estimates as [estimate].
+Label unmeasured estimates as estimates.
 ```
 
-Notes: Goal — targeted analysis with measurement proposals. Customize — specify a metric (latency p99, memory, CPU) and a budget.
+Notes: Goal — targeted analysis with measurement proposals. Name the metric, such as latency p99, memory, or CPU, and the budget in the conversation.

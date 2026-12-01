@@ -1,23 +1,17 @@
 # Convergent Selection
 
-Read-only. Use to move from a pile of ideas to a defensible decision.
+Read-only. Use to move from a pile of ideas to a defensible decision. Paste the candidates below the prompt.
 
 ## Prompt
 
 ```text
-Here are [NUMBER] ideas for [TOPIC]:
+Evaluate the candidate ideas below this prompt against feasibility, impact, effort, and risk — or against the criteria I named in the conversation.
 
-[PASTE IDEAS]
+Produce a ranked shortlist of the top three. For each: its rank and name, a score from one to five per criterion, a one-sentence justification, and the single biggest open question.
 
-Evaluate them against these criteria: [CRITERIA, e.g., feasibility, impact, effort, risk]. Produce a ranked shortlist of the top [N], with for each:
-- Rank and name
-- Score (1-5) per criterion
-- One-sentence justification
-- The single biggest open question
+Then recommend one to pursue first, explain why, and list the ideas you would drop and why.
 
-Recommend one to pursue first and explain why. Then list the ideas you would drop and why.
-
-Do not invent evidence or validation. Mark estimates as [estimate].
+Do not invent evidence or validation. Label estimates as estimates.
 ```
 
-Notes: Goal — make trade-offs explicit before committing. Customize — add weights to criteria; request a "kill list"; ask for a "do nothing" option.
+Notes: Goal — make trade-offs explicit before committing. Ask for criteria weights, a kill list, or a do-nothing option.

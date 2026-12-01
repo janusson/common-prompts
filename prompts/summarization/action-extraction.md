@@ -1,20 +1,17 @@
 # Action Extraction
 
-Read-only. Use to convert unstructured communication into a trackable work list.
+Read-only. Use to convert unstructured communication into a trackable work list. Paste the material below the prompt.
 
 ## Prompt
 
 ```text
-From the following [meeting notes / email thread / document], extract:
-- Decisions made (with who decided, if stated)
-- Action items: owner, task, due date (mark unknowns as "TBD")
+From the material below this prompt — meeting notes, an email thread, or a document — extract:
+- Decisions made, with who decided if stated
+- Action items: owner, task, and due date, marking unknowns as TBD
 - Open questions blocking progress
-- Risks or blockers mentioned
+- Risks and blockers mentioned
 
-Only include items actually stated; do not invent. If an owner or date is missing, say so rather than guessing.
-
-Input:
-[PASTE]
+Include only items actually stated, and do not invent assignments. When an owner or date is missing, say so rather than guessing.
 ```
 
-Notes: Goal — produce an actionable list without hallucinated assignments. Customize — add a "decisions needing follow-up approval" bucket; add priority tags; request a "no owner" escalation list.
+Notes: Goal — produce an actionable list without hallucinated assignments. Ask for a decisions-needing-approval bucket, priority tags, or an unassigned-items list.

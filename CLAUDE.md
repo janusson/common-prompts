@@ -18,6 +18,7 @@ All agents working in this repository must read and adhere to:
   - Required `## Prompt` section containing a fenced ```` ```text ```` copyable code block.
   - Optional variants (e.g. `## Quick Prompt`, `## Full Prompt`) with their own ```` ```text ```` code blocks.
   - Prompts must use plain, portable language suitable for any LLM (ChatGPT, Claude, Codex, OpenCode, Hermes, etc.) without assuming tool or filesystem access.
+  - Prompts must be paste-and-run: no placeholders or fill-in variables. Input is supplied in the conversation below the prompt; defaults are written into the prompt text.
 - **Catalogue synchronization**: Whenever adding, renaming, or removing a prompt, update the corresponding category table in [README.md](README.md).
 
 ## Build, Test, & Validation

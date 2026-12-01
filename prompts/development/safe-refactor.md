@@ -1,16 +1,11 @@
 # Safe Refactor
 
-Implement. Use for behavior-preserving cleanup with an explicit verification plan. Use **Quick** for a small tidy; **Full** for a larger restructuring.
+Implement. Use for behavior-preserving cleanup with an explicit verification plan. Paste the code below the prompt. Use **Quick** for a small tidy; **Full** for a larger restructuring.
 
 ## Prompt — Quick
 
 ```text
-Refactor the following code to [GOAL: e.g., improve readability / reduce duplication].
-
-Code:
-[CODE]
-
-Preserve external behavior exactly. Keep the diff minimal. If a behavior-preserving change is ambiguous, stop and ask. End with the tests I should run to confirm behavior is preserved.
+Refactor the code below this prompt to improve readability or reduce duplication, preserving external behavior exactly. Keep the diff minimal. If a behavior-preserving change turns out to be ambiguous, stop and ask. Finish with the tests I should run to confirm behavior is unchanged.
 
 Do not claim tests pass unless you ran them.
 ```
@@ -18,24 +13,21 @@ Do not claim tests pass unless you ran them.
 ## Prompt — Full
 
 ```text
-Refactor the following code to [GOAL: e.g., improve readability / reduce duplication / extract function].
-
-Code:
-[CODE]
+Refactor the code below this prompt to improve readability, reduce duplication, or extract a function, preserving external behavior exactly.
 
 Constraints:
-- Preserve external behavior exactly (inputs/outputs, side effects, error semantics).
+- Preserve external behavior: inputs, outputs, side effects, and error semantics.
 - Do not change public API signatures.
 - Keep the diff minimal and reviewable.
-- If a behavior-preserving change is ambiguous, stop and ask.
+- Stop and ask if a behavior-preserving change is ambiguous.
 
-Output:
-1. Refactored code
-2. Diff summary (what moved/changed)
-3. Tests I should run to confirm behavior is preserved
-4. Anything you could NOT preserve and why
+Deliver four things:
+1. The refactored code
+2. A diff summary of what moved and what changed
+3. The tests I should run to confirm behavior is preserved
+4. Anything you could not preserve, and why
 
 Do not claim tests pass unless you ran them.
 ```
 
-Notes: Goal — behavior-preserving cleanup with verification plan. Customize — add a "max diff size"; require a migration note.
+Notes: Goal — behavior-preserving cleanup with a verification plan. Add a maximum diff size or a required migration note when needed.

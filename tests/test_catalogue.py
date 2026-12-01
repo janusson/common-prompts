@@ -14,6 +14,7 @@ PROMPTS = sorted((ROOT / "prompts").glob("*/*.md"))
 MARKDOWN = sorted(ROOT.glob("*.md")) + PROMPTS
 
 LINK = re.compile(r"\]\(([^)\s]+)\)")
+PLACEHOLDER = re.compile(r"\[[A-Z][A-Z0-9 _/.,:-]*\]")
 TABLE_PROMPT_ROW = re.compile(r"^\| \[[^\]]+\]\((prompts/[^)]+)\)")
 CATEGORY_BULLET = re.compile(r"^- \[([^\]]+)\]\(#([^)]+)\) \((\d+) prompts?\)")
 
@@ -110,6 +111,14 @@ class CatalogueTest(unittest.TestCase):
                         continue
                     end = next((j for j in range(i + 1, len(lines)) if lines[j].startswith("## ")), len(lines))
                     self.assertTrue(any(re.match(r"^`{3,}text$", l) for l in lines[i + 1:end]))
+
+    def test_prompts_contain_no_placeholders(self):
+        # Prompts must paste-and-run: context goes in the conversation, never in
+        # bracket slots such as [CODE] or [TOPIC].
+        for path in PROMPTS:
+            text = "\n".join(read(path))
+            with self.subTest(prompt=path.name):
+                self.assertEqual(PLACEHOLDER.findall(text), [])
 
     def test_relative_markdown_links_resolve(self):
         for path in MARKDOWN:

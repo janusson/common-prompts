@@ -1,22 +1,19 @@
 # Documentation Generation
 
-Implement. Use for accurate docs that distinguish stated vs. inferred behavior.
+Implement. Use for accurate docs that distinguish stated from inferred behavior. Paste the code below the prompt.
 
 ## Prompt
 
 ```text
-Generate documentation for the following code.
-
-[CODE]
+Generate documentation for the code below this prompt.
 
 Produce:
-- Module/purpose overview (2-3 sentences)
-- Public API reference: each export with signature, params, returns, errors, example
-- Usage example (copy-pasteable, minimal)
-- Known limitations / non-goals
+- Module or purpose overview in two or three sentences
+- Public API reference: each export with signature, parameters, return value, errors, and an example
+- A minimal copy-pasteable usage example
+- Known limitations and non-goals
 
-Style: [STYLE, e.g., JSDoc / Google-style / Markdown]. Audience: [AUDIENCE].
-Do not document private internals. Mark anything inferred (not stated in code) as "inferred."
+Match the documentation style already used in this repository and write for the audience implied by the code's callers. Do not document private internals. Mark anything you inferred rather than read as inferred.
 ```
 
-Notes: Goal — accurate, honest documentation. Customize — add a "keep under N words" constraint; add a required section like "migration notes."
+Notes: Goal — accurate, honest documentation. State a word limit or a required section such as migration notes in the conversation if needed.
