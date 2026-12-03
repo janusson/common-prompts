@@ -28,6 +28,7 @@ releasing, publishing, and destructive operations are outside default delegated
 authority. Never present unverified work as verified or integration-ready.
 8. Do not add secrets, proprietary code, user data, private logs, or project-specific private settings.
 9. Keep the README catalogue accurate. Avoid splitting nearly identical prompts into many files.
+10. Automated placeholder detection is heuristic and does not establish complete semantic compliance. Keep prompts paste-and-run and rely on human review for cases the checks cannot reliably distinguish from legitimate syntax or examples.
 
 ## Change checklist
 
@@ -40,4 +41,17 @@ authority. Never present unverified work as verified or integration-ready.
 - Is the new entry genuinely different from existing prompts?
 - Does the README link to it correctly?
 
-The catalogue checks are dependency-free: `python3 -m unittest discover -s tests` covers catalogue rows, links, anchors, fences, the placeholder scan, the mode stated in each file, and the input convention. One GitHub workflow runs them on pull requests. No other scripts, packages, or lockfiles are needed. Never claim checks were executed unless they were.
+The catalogue checks are dependency-free: `python3 -m unittest discover -s tests` covers catalogue rows, links, anchors, fences, heuristic placeholder detection, the mode stated in each file, and the input convention. One GitHub workflow runs them on pull requests. No additional scripts, packages, or lockfiles are needed. Never claim checks were executed unless they were.
+
+## Owner-Approval Boundaries
+
+Unless explicitly requested by the repository owner, do not:
+- Merge or close pull requests or issues.
+- Publish packages, releases, or release tags.
+- Rewrite Git history or force-push.
+- Delete branches, stashes, backups, or tags.
+- Discard or revert user modifications.
+- Send external communications or contact third parties.
+- Spend funds or modify external cloud or infrastructure settings.
+
+Read-only inspection, local scratch work, and temporary verification on isolated branches or worktrees are permitted.
