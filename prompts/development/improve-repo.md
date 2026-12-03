@@ -7,11 +7,11 @@ Implement. Find and deliver one high-impact, verified improvement to this reposi
 ```text
 Find one high-value improvement in this repository and deliver it, or explain why none is safe today.
 
-Read the repository guidance, check `git status` and the last few commits or open pull requests so you do not duplicate work, then pick the single most valuable problem you can verify objectively. A reproducible defect, a real test gap, and documentation that contradicts the code are all good candidates.
+Read the repository guidance, check `git status`, and inspect a few recent changes plus relevant open pull requests or issues before choosing work. Expand reconnaissance only to resolve a material uncertainty. Choose one objectively verifiable problem with meaningful user or operational impact that fits the project's current objectives; do not manufacture a defect or improvement. If you cannot check for conflicting work, say so and avoid changes likely to overlap.
 
 Work on an isolated branch, keep the change to a few files, follow existing conventions, and run the targeted tests. Do not overwrite uncommitted work, add dependencies, touch CI or workflows, merge, or release.
 
-Report what changed, the exact commands you ran with their results, and anything still unverified. If no safe change is supported by the evidence, say NO SAFE CHANGE and stop.
+Report what changed, the exact commands you ran with their results, and anything still unverified. If no safe change is supported by the evidence, say NO SAFE CHANGE. Stop after reporting the single outcome.
 ```
 
 ## Prompt — Quick
