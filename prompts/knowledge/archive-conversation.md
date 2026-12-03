@@ -1,6 +1,6 @@
 # Archive Conversation to Markdown
 
-Make a durable, Obsidian-ready Markdown record from the **conversation the agent can actually see**. Two choices: compact for low-cost models and detailed for complex technical sessions. This is a knowledge-capture prompt, not an instruction to access inaccessible chat history.
+Read-only. Make a durable, Obsidian-ready Markdown record of the conversation the agent can actually see. **Compact** for low-cost models, **Detailed** for complex technical sessions. A knowledge-capture prompt, not an instruction to access chat history the agent cannot reach.
 
 ## Prompt — Compact
 
@@ -70,3 +70,5 @@ RULES
 ### Portability note
 
 The original prompt used `source: claude`; this version infers the **actual** source instead, so the same prompt works across ChatGPT, Claude, Codex, Delta, and other agents. For a Claude-only note, set `source: claude` explicitly if you prefer.
+
+Notes: Use **Compact** for low-cost models and **Detailed** for technical sessions worth keeping in full.

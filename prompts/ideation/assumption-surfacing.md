@@ -1,6 +1,6 @@
 # Assumption Surfacing
 
-Read-only. Use before committing to a decision or plan to expose hidden dependencies. Describe the decision below the prompt.
+Read-only. Use before committing to a decision or plan to expose hidden dependencies. Describe the decision below this prompt.
 
 ## Prompt
 
@@ -16,4 +16,4 @@ For each assumption, say whether it is verifiable now, testable cheaply, or unte
 Do not present assumptions as facts. Label everything you inferred as inferred.
 ```
 
-Notes: Goal — reduce blind spots before irreversible commitments. Ask for a what-would-change-my-mind section, a confidence score per assumption, or a single domain only.
+Notes: Ask for a what-would-change-my-mind section, a confidence score per assumption, or a single domain only.

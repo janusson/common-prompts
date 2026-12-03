@@ -1,6 +1,6 @@
 # Module Stub
 
-Implement. Use for fast, opinionated starting points that are safe to evolve. Describe the module's purpose below the prompt.
+Implement. Use for fast, opinionated starting points that are safe to evolve. Describe the module's purpose below this prompt.
 
 ## Prompt
 
@@ -18,4 +18,4 @@ Avoid speculative features, premature abstraction, and framework coupling beyond
 Do not claim the module runs unless you executed it.
 ```
 
-Notes: Goal — a safe, evolvable starting point. State the desired error-handling style, async model, or configuration source in the conversation.
+Notes: State the desired error-handling style, async model, or configuration source in the conversation.

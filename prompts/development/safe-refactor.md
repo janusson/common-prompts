@@ -1,11 +1,11 @@
 # Safe Refactor
 
-Implement. Use for behavior-preserving cleanup with an explicit verification plan. Paste the code below the prompt. Use **Quick** for a small tidy; **Full** for a larger restructuring.
+Implement. Behavior-preserving cleanup with an explicit verification plan. Paste code below this prompt for **Quick**; use **Full** to make one improvement in this repository.
 
 ## Prompt — Quick
 
 ```text
-Refactor the code below this prompt to improve readability or reduce duplication, preserving external behavior exactly. Keep the diff minimal. If a behavior-preserving change turns out to be ambiguous, stop and ask. Finish with the tests I should run to confirm behavior is unchanged.
+Refactor the code below this prompt to improve readability or reduce duplication, preserving external behavior exactly. Keep the diff minimal, and stop and ask if a behavior-preserving change turns out to be ambiguous. Finish with the tests I should run to confirm behavior is unchanged.
 
 Do not claim tests pass unless you ran them.
 ```
@@ -13,21 +13,11 @@ Do not claim tests pass unless you ran them.
 ## Prompt — Full
 
 ```text
-Refactor the code below this prompt to improve readability, reduce duplication, or extract a function, preserving external behavior exactly.
+Find one small, behavior-preserving refactor in this repository that improves clarity, reduces duplication, or removes accidental complexity without changing public behavior.
 
-Constraints:
-- Preserve external behavior: inputs, outputs, side effects, and error semantics.
-- Do not change public API signatures.
-- Keep the diff minimal and reviewable.
-- Stop and ask if a behavior-preserving change is ambiguous.
+Read repository guidance and existing tests first. Prefer a refactor that existing tests already cover; if coverage is thin, add characterization tests before moving code. Keep the change small and reversible.
 
-Deliver four things:
-1. The refactored code
-2. A diff summary of what moved and what changed
-3. The tests I should run to confirm behavior is preserved
-4. Anything you could not preserve, and why
-
-Do not claim tests pass unless you ran them.
+Do not alter behavior, public APIs, dependencies, or configuration. Run targeted tests and the project's own checks. Report the motivation, the before-and-after structure, changed files, actual verification results, and residual risk. If no safe refactor is justified, report NO SAFE CHANGE.
 ```
 
-Notes: Goal — behavior-preserving cleanup with a verification plan. Add a maximum diff size or a required migration note when needed.
+Notes: For **Full**, name the module if you already know which one needs the cleanup.

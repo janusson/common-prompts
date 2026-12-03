@@ -35,6 +35,7 @@ authority. Never present unverified work as verified or integration-ready.
 - Is the task and expected output unambiguous?
 - Is the content inside a standalone copyable code fence?
 - Does the prompt read as one complete instruction, with no slot the reader must fill in first?
+- Does the catalogue row show the right mode and the right input (paste, repo, or chat)?
 - Are destructive/risky actions appropriately bounded?
 - Can a model without tools report inability rather than falsely claiming execution?
 - Is the new entry genuinely different from existing prompts?

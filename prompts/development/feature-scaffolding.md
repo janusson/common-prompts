@@ -1,6 +1,6 @@
 # Feature Scaffolding
 
-Implement. Use to get a convention-aware, reviewable implementation rather than a dump. Describe the feature below the prompt. Use **Quick** for a single bounded change; **Full** when the agent has repo access and time.
+Implement. Use to get a convention-aware, reviewable implementation rather than a dump. Describe the feature below this prompt. Use **Quick** for a single bounded change; **Full** when the agent has repo access and time.
 
 ## Prompt — Quick
 
@@ -33,4 +33,4 @@ Afterwards, list how to run and verify the change, plus any coverage gaps.
 Do not claim tests pass unless you ran them.
 ```
 
-Notes: Goal — convention-aware implementation with explicit verification. Add a no-new-dependencies rule, a target directory, or a style guide link when needed.
+Notes: Add a no-new-dependencies rule, a target directory, or a style guide link when needed.

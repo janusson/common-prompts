@@ -1,6 +1,6 @@
 # Convergent Selection
 
-Read-only. Use to move from a pile of ideas to a defensible decision. Paste the candidates below the prompt.
+Read-only. Use to move from a pile of ideas to a defensible decision. Paste the candidates below this prompt.
 
 ## Prompt
 
@@ -14,4 +14,4 @@ Then recommend one to pursue first, explain why, and list the ideas you would dr
 Do not invent evidence or validation. Label estimates as estimates.
 ```
 
-Notes: Goal — make trade-offs explicit before committing. Ask for criteria weights, a kill list, or a do-nothing option.
+Notes: Ask for criteria weights, a kill list, or a do-nothing option.

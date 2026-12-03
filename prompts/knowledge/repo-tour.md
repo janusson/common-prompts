@@ -11,3 +11,5 @@ Inspect the project structure, README, build/test configuration, entry points, c
 
 Do not invent architecture or commands. Report verified facts, unverified assumptions, and the smallest next steps for a first useful contribution. Keep the result short enough to paste into a handoff note.
 ```
+
+Notes: Say what you plan to work on, so the tour points at the relevant modules instead of everything.

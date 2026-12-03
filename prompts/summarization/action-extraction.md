@@ -1,6 +1,6 @@
 # Action Extraction
 
-Read-only. Use to convert unstructured communication into a trackable work list. Paste the material below the prompt.
+Read-only. Use to convert unstructured communication into a trackable work list. Paste the material below this prompt.
 
 ## Prompt
 
@@ -14,4 +14,4 @@ From the material below this prompt — meeting notes, an email thread, or a doc
 Include only items actually stated, and do not invent assignments. When an owner or date is missing, say so rather than guessing.
 ```
 
-Notes: Goal — produce an actionable list without hallucinated assignments. Ask for a decisions-needing-approval bucket, priority tags, or an unassigned-items list.
+Notes: Ask for a decisions-needing-approval bucket, priority tags, or an unassigned-items list.

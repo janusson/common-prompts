@@ -1,6 +1,6 @@
 # Error Diagnosis
 
-Implement (diagnosis; edits only if asked). Use for structured triage that separates hypothesis from verified fix. Paste the error and whatever context you have below the prompt. Use **Quick** for a fast read; **Full** for a thorough investigation.
+Implement (diagnosis; edits only if asked). Use for structured triage that separates hypothesis from verified fix. Paste the error and whatever context you have below this prompt. Use **Quick** for a fast read; **Full** for a thorough investigation.
 
 ## Prompt — Quick
 
@@ -24,4 +24,4 @@ Work in four steps:
 Do not claim a fix works without being run.
 ```
 
-Notes: Goal — structured triage separating hypothesis from verified fix. Ask for read-only diagnosis if you do not want code changes yet.
+Notes: Ask for read-only diagnosis if you do not want code changes yet.
