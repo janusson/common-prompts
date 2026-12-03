@@ -11,3 +11,5 @@ Group changes by user impact: breaking changes, new features, fixes, performance
 
 Do not claim tests passed unless they were run. Do not publish or tag anything. Report the draft, evidence gaps, and the smallest verification needed before release.
 ```
+
+Notes: Name the tag or range when more than one is possible; the prompt otherwise reads changes since the last release.

@@ -1,6 +1,6 @@
 # Cross-Source Synthesis
 
-Read-only. Use to merge overlapping inputs without flattening real disagreement. Paste the sources below the prompt.
+Read-only. Use to merge overlapping inputs without flattening real disagreement. Paste the sources below this prompt.
 
 ## Prompt
 
@@ -17,4 +17,4 @@ Output:
 Do not add facts absent from the sources. Label inferences as inferred.
 ```
 
-Notes: Goal — preserve disagreement while producing one usable view. Ask for credibility weights, a consensus-versus-minority framing, or a section on what would settle the disagreement.
+Notes: Ask for credibility weights, a consensus-versus-minority framing, or a section on what would settle the disagreement.

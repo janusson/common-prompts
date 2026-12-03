@@ -11,3 +11,5 @@ Check that messages describe the actual failure, identify the relevant input or 
 
 Do not modify production code. Report the weakest messages with file/line, current text, problem, suggested replacement, and any compatibility considerations. If messages are already adequate, say so.
 ```
+
+Notes: Point at the module whose messages matter; the audit reports replacements without touching control flow.

@@ -1,6 +1,6 @@
 # Next Best Action
 
-A read-only task selector for daily project work, especially when attention or inference budget is limited.
+Read-only. A task selector for daily project work, especially when attention or inference budget is limited.
 
 ## Prompt
 
@@ -11,3 +11,5 @@ Briefly compare up to three candidates on impact, urgency, risk, effort, and how
 
 Do not fabricate fresh project state, claim inaccessible repositories were checked, or begin implementation. Explicitly flag missing context and say when doing nothing is the sensible choice.
 ```
+
+Notes: Give it the project state you actually have; the prompt reports missing context rather than guessing.

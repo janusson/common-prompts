@@ -1,6 +1,6 @@
 # Brainstorm Ideas
 
-Read-only ideation. Use to generate a broad set of candidate ideas before committing to one. Describe the goal below the prompt.
+Read-only ideation. Use to generate a broad set of candidate ideas before committing to one. Describe the goal below this prompt.
 
 ## Prompt
 
@@ -12,4 +12,4 @@ For each idea give a one-line concept, why it could work, and its biggest risk. 
 Do not present any idea as validated, tested, or implemented. Mark the assumptions behind each one and what would need checking.
 ```
 
-Notes: Goal — a broad, non-overlapping candidate set with lightweight evaluation. State the count, or ask for feasibility over novelty, in the conversation; add budget, audience, or timeline constraints there too.
+Notes: State the count, or ask for feasibility over novelty, in the conversation; add budget, audience, or timeline constraints there too.

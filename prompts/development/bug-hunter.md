@@ -1,6 +1,6 @@
 # Bug Hunter
 
-For one narrow implementation cycle. Requires repository access and, to implement, a safe working branch.
+Implement. For one narrow cycle, with repository access and a safe working branch.
 
 ## Prompt
 
@@ -11,3 +11,5 @@ Demonstrate the defect with a minimal deterministic reproducer. Add a regression
 
 Do not overwrite uncommitted work, invent test results, merge, or release. Report the root cause, reproduction, before/after test evidence, changed files, verification commands/results, and any unresolved risk. If no defensible defect is found, say so.
 ```
+
+Notes: Point at the subsystem in the conversation if you have one in mind; otherwise the agent takes the narrowest defect it can reproduce.

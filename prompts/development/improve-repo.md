@@ -1,6 +1,18 @@
 # Improve Repo
 
-Find and deliver one high-impact, verified improvement to this repository. Use **Quick** for inexpensive, free-tier, and context-constrained coding agents; use **Full** when an autonomous agent has broader context, tools, and execution budget.
+Implement. Find and deliver one high-impact, verified improvement to this repository. Use **Daily** for one bounded task in a single session, **Quick** for inexpensive, free-tier, and context-constrained coding agents, and **Full** when an autonomous agent has broader context, tools, and execution budget.
+
+## Prompt — Daily
+
+```text
+Find one high-value improvement in this repository and deliver it, or explain why none is safe today.
+
+Read the repository guidance, check `git status`, and inspect a few recent changes plus relevant open pull requests or issues before choosing work. Expand reconnaissance only to resolve a material uncertainty. Choose one objectively verifiable problem with meaningful user or operational impact that fits the project's current objectives; do not manufacture a defect or improvement. If you cannot check for conflicting work, say so and avoid changes likely to overlap.
+
+Work on an isolated branch, keep the change to a few files, follow existing conventions, and run the targeted tests. Do not overwrite uncommitted work, add dependencies, touch CI or workflows, merge, or release.
+
+Report what changed, the exact commands you ran with their results, and anything still unverified. If no safe change is supported by the evidence, say NO SAFE CHANGE. Stop after reporting the single outcome.
+```
 
 ## Prompt — Quick
 
@@ -77,3 +89,5 @@ GUARDRAILS: No destructive operations, secrets exposure, automatic merges/releas
 
 SUCCESS = one valuable, demonstrable improvement, not merely a code change.
 ```
+
+Notes: **Daily** fits one sitting. **Quick** and **Full** spend more reconnaissance for slower, broader sessions.
