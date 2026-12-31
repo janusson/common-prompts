@@ -41,7 +41,7 @@ authority. Never present unverified work as verified or integration-ready.
 - Is the new entry genuinely different from existing prompts?
 - Does the README link to it correctly?
 
-The catalogue checks are dependency-free: `python3 -m unittest discover -s tests` covers catalogue rows, links, anchors, fences, heuristic placeholder detection, the mode stated in each file, and the input convention. One GitHub workflow runs them on pull requests. No additional scripts, packages, or lockfiles are needed. Never claim checks were executed unless they were.
+The catalogue checks are dependency-free: `python3 -m unittest discover -s tests` covers catalogue rows, links, anchors, fences, heuristic placeholder detection, the mode stated in each file, and the input convention. One GitHub workflow runs them on pull requests (public repository: eligible free GitHub Actions CI). No additional scripts, packages, or lockfiles are needed. Never claim checks were executed unless they were.
 
 ## Owner-Approval Boundaries
 
@@ -55,3 +55,13 @@ Unless explicitly requested by the repository owner, do not:
 - Spend funds or modify external cloud or infrastructure settings.
 
 Read-only inspection, local scratch work, and temporary verification on isolated branches or worktrees are permitted.
+
+## Local-first qualification and CI
+
+- Run the documented local tests and checks before integration; hosted CI mirrors them and does not replace local verification.
+- Qualification evidence must be tied to the exact candidate commit and the relevant dependency/build versions. Report local verification as local; a missing, skipped or incomplete run is not a pass.
+- This is a public repository: eligible free automatic GitHub Actions CI on standard hosted runners is retained for push and pull requests. Do not add paid or larger runners.
+- The GitHub Actions additional spending budget is $0. Do not enable paid features or dispatch hosted workflows without explicit owner authorization.
+- The automatic `catalogue.yml` workflow remains enabled for push and pull requests with `concurrency` and `cancel-in-progress: true`.
+- Workflows keep `concurrency` configured. Build, test and check workflows cancel superseded runs (`cancel-in-progress: true`); release, publish and production-deploy workflows keep `cancel-in-progress: false` and their existing serialization and approval safeguards.
+- Never weaken tests, tolerances, scientific-validation requirements, branch protections, rulesets or release safeguards to reduce CI usage.
